@@ -7,6 +7,7 @@ Welcome to the Khome documentation!
 To start listening to state change events and call services, you need to initialize and configure khome. Here you have two choices to configure Khome
 
 1. The functional way
+***
 ```kotlin
 khomeApplication { // this: Khome
     configure { // this: Configuration
@@ -19,7 +20,8 @@ khomeApplication { // this: Khome
 ```
 
 2. Set environment variables
-Alternatively,you can use env variables to configure home.
+***
+Alternatively, you can use env variables to configure home.
 ```.env
 HOST=192.169.178.101
 ```
