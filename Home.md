@@ -1,10 +1,13 @@
 Welcome to the Khome documentation!
 
-Quickstart
-Initialization & Configuration
+### Quickstart
+
+#### Initialization & Configuration
+
 To start listening to state change events and call services, you need to initialize and configure khome. Here you have two choices to configure Khome
 
-The functional way
+1. The functional way
+```kotlin
 khomeApplication { // this: Khome
     configure { // this: Configuration
         host = "localhost"
@@ -13,22 +16,27 @@ khomeApplication { // this: Khome
         secure = false
      }
 }
-Set environment variables Alternatively,you can use env variables to configure home.
+```
+
+2. Set environment variables
+Alternatively,you can use env variables to configure home.
+```.env
 HOST=192.169.178.101
-Required Parameters
-host: String
-Local ip address or url from your Home-Assistant server instance
+```
 
-port: Int
-The port of Home-Assistant (defaults to 8123)
+##### Required Parameters
 
-accessToken: String
-You need to create a long-lived access token. You can do so within the Lovelace ui. Just go to your user profile, scroll to the bottom and generate one.
+- **host**: String <br> Local ip address or url from your Home-Assistant server instance
 
-secure: Boolean
-If you want to establish a secure websocket connection, you need to set this parameter to true (defaults to false).
+- **port**: Int <br> The port of Home-Assistant (defaults to 8123)
 
-Connect to the web socket api
+- **accessToken**: String <br> You need to create a [long-lived access token](https://developers.home-assistant.io/docs/en/auth_api.html#long-lived-access-token).
+You can do so within the Lovelace ui. Just go to your user profile, scroll to the bottom and generate one.
+
+- **secure**: Boolean <br> If you want to establish a secure websocket connection, you need to set this parameter to true (defaults to false).
+
+#### Connect to the web socket api
+
 ```kotlin
 val KHOME = khomeApplication()
 
@@ -37,8 +45,8 @@ fun main() {
     KHOME.runBlocking()
 }
 ```
-
-By calling the `KhomeApplication::runBlocking` method, you establish a connection to the Home-Assistant websocket api and run the start sequences like authentication, entity registration validation and so on. When all went as supposed, you should see the following output in your console.
+By calling the `KhomeApplication::runBlocking` method, you establish a connection to the Home-Assistant websocket api and run the start sequences like authentication, entity registration validation and so on.
+When all went as supposed, you should see the following output in your console. 
 
 ```bash
 [main] INFO Authenticator - Authentication required!
