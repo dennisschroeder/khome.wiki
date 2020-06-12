@@ -1,0 +1,3 @@
+Khome was written with safeness in mind. That means we wrote Khome with a fail first approach.
+
+Coming soon...
