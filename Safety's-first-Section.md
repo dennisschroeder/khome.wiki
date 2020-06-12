@@ -20,3 +20,5 @@ The most dangerous failure that can occur happens in an observer function, since
 
 ### Observer exception handler
 --- Not implemented in the current version yet ---
+
+There are default versions of the above that creates a persistant notification about any error that happens in an observer so Khome is not a black box anymore. If you like to write your own error handler e.g. to notify your phone, send an email, let googlehome/alexa say something or even flash some lights in your house in red, this is all up to your taste and possibilities.
