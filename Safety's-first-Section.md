@@ -13,7 +13,7 @@ But before we enrich all Khome entities, it checks if the entity you created in 
 Only when the entity registration validation sequence is successful, Khome enriches all entities with their initial state. At this time, Khome also tries to cast the information about the entities from the above mentioned entity state request to the state and attributes that were set as type parameter in your Sensor or Actuator at design time. If the mapper can't resolve, map and cast the property types, the Khome initial state setting sequence get's aborted and your Khome application exits.
 
 ## Khome observing
-The most dangerous failure that can occur happens in an observer function, since those will be detected only (far) in the future. Think about an observer function that should gets executed when a smoke detector sensor signals a detection. But it fails. Not good! So we encourage you to be careful in what you do in your observers. All we can do here to protect you is to serve two error handlers:
+The most dangerous failure that can occur, happens in an observer function, since those will be detected only (far) in the future. Think about an observer function that should gets executed when a smoke detector sensor signals a detection. But it fails. Not good! So we encourage you to be careful in what you do in your observers. All we can do here to protect you is to serve two error handlers:
 
 ### Error response handler
 --- Not implemented in the current version yet ---
