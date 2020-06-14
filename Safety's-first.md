@@ -17,9 +17,43 @@ Only when the entity registration validation sequence is successful, Khome enric
 The most dangerous failure that can occur, happens in an observer function since those will be detected only (far) in the future. Think about an observer function that should get executed when a smoke detector sensor signals a detection. But it fails. Not good! So we encourage you to be careful in what you do in your observers. All we can do here to protect you is to serve two error handlers:
 
 ### Error response handler
---- Not implemented in the current version yet ---
+Every time, the home assistant Websocket API responses with an error, Khomes default error response handler will print out a message like this:
+
+```bash
+2020-06-14 19:54:07 [main] ERROR KhomeApplicationImpl - CommandId: 5 -  errorCode: home_assistant_error Unable to find service covers/open_cover
+```
+If you wish to add your custom error handler, that e.g. sends a push notification to your smartphone, you can do so by attaching a new ErrorResponseHandler to Khome.
+
+```kotlin
+val KHOME: KhomeApplication = khomeApplication()
+
+val customErrorResponseHandler = KHOME.ErrorResponseHandler { errorResponseData ->
+    // Place your custom error response logic in here
+}
+
+attachErrorResponseHandler(customErrorResponseHandler)
+// ... 
+KHOME.runBlocking()
+```
+Inside your error response handler lambda function, you have a parameter with an ErrorResponseData data class, that gives you some context information like the command id, the home assistant error code, and message.
 
 ### Observer exception handler
---- Not implemented in the current version yet ---
+Every time, an Exception gets thrown in an observer, Khomes default observer exception handler prints out a message, like this:
 
-There are default versions of the above that create a persistent notification about any error that happens in an observer so Khome is not a black box anymore. If you like to write your own error handler e.g. to notify your phone, send an email, let Google Home/Alexa say something, or even flash some lights in your house in red, this is all up to your taste and possibilities.
+```bash
+2020-06-14 20:11:42 [main] ERROR KhomeApplicationImpl - Caught exception in observer
+java.lang.IllegalStateException: Ups there us a illegal state
+	at KhomeApplicationKt$main$onObserver$1.invoke(KhomeApplication.kt:54)
+	at KhomeApplicationKt$main$onObserver$1.invoke(KhomeApplication.kt)
+	at khome.observability.ObserverImpl.update(Observer.kt:33)
+	at khome.observability.ObservableHistoryNoInitialDelegate.setValue(HistoryObservation.kt:51)
+	at khome.entities.devices.ActuatorImpl.setActualState(ActuatorImpl.kt)
+	at khome.entities.devices.ActuatorImpl.trySetActualStateFromAny(ActuatorImpl.kt:58)
+	at khome.entities.ActuatorStateUpdater.invoke(DeviceStateUpdater.kt:19)
+	at khome.core.boot.EventResponseConsumer.handleStateChangedResponse(EventResponseConsumer.kt:77)
+	at khome.core.boot.EventResponseConsumer.access$handleStateChangedResponse(EventResponseConsumer.kt:30)
+	at ...
+```
+If the default exception handler does not fit your specifications, you can overwrite the default exception handler with your custom implementation.
+
+...
