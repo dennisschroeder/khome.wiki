@@ -1,4 +1,4 @@
-Khome was written with security in mind. That means we wrote Khome with a fail first approach.
+Khome was written with safety in mind. That means we wrote Khome with a fail early approach.
 We detected three different application stages the application runs through. Every stage with a slightly higher level of negativity in consequences, if you, the user, is not aware of any failure that might occur. The three stages are: 
 
 ## Stage I: Compile time
