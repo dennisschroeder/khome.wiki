@@ -4,7 +4,7 @@ Welcome to the Khome documentation!
 
 #### Initialization & Configuration
 
-To start listening to state change events and mutating states, you need to initialize and configure khome. Here you have two choices to do so:
+Before you can start your Khome application, you need to initialize and configure it. Here you have two choices to do so:
 
 1. The functional way
 ***
