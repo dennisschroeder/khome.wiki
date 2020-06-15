@@ -29,6 +29,8 @@ val KHOME: KhomeApplication = khomeApplication()
 
 val customErrorResponseHandler = KHOME.ErrorResponseHandler { errorResponseData ->
     // Place your custom error response logic in here
+    // You can use errorResponseData.commandId, errorResponseData.errorResponse.code and 
+       errorResponseData.errorResponse.message in your logic
 }
 
 attachErrorResponseHandler(customErrorResponseHandler)
@@ -54,6 +56,13 @@ java.lang.IllegalStateException: Ups there us a illegal state
 	at khome.core.boot.EventResponseConsumer.access$handleStateChangedResponse(EventResponseConsumer.kt:30)
 	at ...
 ```
-If the default exception handler does not fit your specifications, you can overwrite the default exception handler with your custom implementation.
+If the default exception handler does not fit your expectations, you can overwrite the default exception handler with your custom implementation.
 
+```kotlin
+val KHOME: KhomeApplication = khomeApplication()
+KHOME.overwriteObserverExceptionHandler { exception: Throwable ->
+    // Place your custom exception handler logic in here
+}
 ...
+KHOME.runBlocking()
+```
